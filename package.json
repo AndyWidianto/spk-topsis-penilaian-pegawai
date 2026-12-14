@@ -7,10 +7,12 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma migrate deploy && next build",
+    "build": "prisma generate && next build",
     "start": "next start",
-    "migrate": "npx prisma migrate dev",
-    "generate": "npx prisma generate",
+    "migrate:mysql": "npx prisma migrate dev",
+    "migrate:postgres": "npx prisma migrate dev --schema=prisma/schema.postgres.prisma",
+    "generate:mysql": "npx prisma generate",
+    "generate:postgres": "npx prisma generate --schema=prisma/schema.postgres.prisma",
     "seed": "npx prisma db seed",
     "lint": "eslint"
   },
